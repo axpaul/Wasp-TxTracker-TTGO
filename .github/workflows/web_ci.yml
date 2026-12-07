@@ -1,0 +1,34 @@
+name: Web UI CI
+
+on:
+  push:
+    branches: [ "main", "test/*", "feature/*" ]
+    paths:
+      - "docs/**"
+      - "scripts/verify_web.py"
+      - ".github/workflows/web_ci.yml"
+  pull_request:
+    branches: [ "main" ]
+    paths:
+      - "docs/**"
+      - "scripts/verify_web.py"
+      - ".github/workflows/web_ci.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify-web:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Verify web console (syntax, imports, i18n, UI guidelines, HTTP)
+        run: python scripts/verify_web.py
