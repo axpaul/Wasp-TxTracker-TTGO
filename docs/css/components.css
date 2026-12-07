@@ -210,6 +210,9 @@
   letter-spacing: 0.3px;
   border-bottom: 1px solid var(--border-subtle);
   padding-bottom: var(--space-3);
+  min-height: 2.65rem;
+  display: flex;
+  align-items: center;
 }
 
 .card-header {
@@ -219,12 +222,14 @@
   gap: var(--space-3);
   border-bottom: 1px solid var(--border-subtle);
   padding-bottom: var(--space-3);
+  min-height: 2.65rem;
   flex-wrap: wrap;
 }
 
 .card-header .card-title {
   border-bottom: none;
   padding-bottom: 0;
+  min-height: 0;
   min-width: 0;
 }
 
@@ -572,6 +577,15 @@ select:disabled {
 
 .stat-grid-4 {
   grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.stat-grid--fill {
+  flex: 1;
+  grid-auto-rows: 1fr;
+}
+
+.stat-grid--fill .stat-box {
+  height: 100%;
 }
 
 .stat-box {
@@ -935,7 +949,8 @@ tbody tr:hover {
 
 /* --- Map Container & Leaflet Dark Mode --- */
 .map-canvas {
-  height: 360px;
+  flex: 1;
+  min-height: 360px;
   width: 100%;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-subtle);
@@ -943,14 +958,45 @@ tbody tr:hover {
   z-index: 1;
 }
 
+.map-tiles-dark {
+  filter: invert(100%) hue-rotate(180deg) brightness(90%) contrast(92%) saturate(80%);
+}
+
 .leaflet-container {
   background: #0d111a !important;
   font-family: var(--font-sans) !important;
 }
 
-.leaflet-bar {
+.leaflet-bar,
+.leaflet-control-layers {
   border: 1px solid var(--border-subtle) !important;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5) !important;
+  background-color: var(--bg-surface) !important;
+  color: var(--text-main) !important;
+}
+
+.leaflet-control-layers-expanded {
+  padding: 0.5rem 0.7rem !important;
+  background-color: var(--bg-surface) !important;
+  color: var(--text-main) !important;
+  border-radius: var(--radius-sm) !important;
+}
+
+.leaflet-control-layers-list label {
+  display: flex !important;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--text-main) !important;
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: normal;
+  cursor: pointer;
+}
+
+.leaflet-control-layers-toggle {
+  background-color: var(--bg-surface) !important;
+  filter: invert(1) hue-rotate(180deg) brightness(1.1);
 }
 
 .leaflet-bar a {

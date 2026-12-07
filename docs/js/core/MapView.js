@@ -45,12 +45,30 @@ export class MapView {
 
     this.map = window.L.map(this.mapId).setView(this.defaultCenter, this.defaultZoom);
 
-    window.L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-      attribution:
-        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-      subdomains: 'abcd',
-      maxZoom: 20
-    }).addTo(this.map);
+    const darkOsm = window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      maxZoom: 19,
+      className: 'map-tiles-dark'
+    });
+
+    const satellite = window.L.tileLayer(
+      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+      {
+        attribution: 'Tiles &copy; Esri',
+        maxZoom: 19
+      }
+    );
+
+    darkOsm.addTo(this.map);
+
+    window.L.control.layers(
+      {
+        'Sombre (OSM)': darkOsm,
+        Satellite: satellite
+      },
+      null,
+      { position: 'topright' }
+    ).addTo(this.map);
   }
 
   /**
