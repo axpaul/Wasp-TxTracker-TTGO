@@ -27,31 +27,9 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Subtle non-interactive telemetry grid */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background-image:
-    linear-gradient(var(--border-subtle) 1px, transparent 1px),
-    linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px);
-  background-size: 60px 60px;
-  opacity: 0.22;
-  z-index: -2;
-  pointer-events: none;
-}
-
-/* Ambient top glow */
+/* Ambient glow disabled for clean flat obsidian background */
 .glow-bg {
-  position: fixed;
-  top: -180px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(920px, 95vw);
-  height: 360px;
-  background: radial-gradient(ellipse at center, rgba(37, 99, 235, 0.14), transparent 70%);
-  z-index: -1;
-  pointer-events: none;
+  display: none;
 }
 
 /* Headings */
@@ -70,7 +48,7 @@ h3 {
   z-index: 1000;
   padding: var(--space-2) var(--space-4);
   background-color: var(--color-primary);
-  color: #ffffff;
+  color: var(--color-primary-fg);
   font-weight: 600;
   font-size: 0.85rem;
   border-radius: var(--radius-sm);
@@ -96,7 +74,7 @@ h3 {
 
 /* Keyboard Focus Ring */
 :focus-visible {
-  outline: 2px solid var(--color-cyan);
+  outline: 2px solid rgba(250, 250, 250, 0.78);
   outline-offset: 2px;
 }
 
@@ -178,7 +156,7 @@ label {
 .terminal-view::-webkit-scrollbar-thumb:hover,
 .at-helper-list::-webkit-scrollbar-thumb:hover,
 .table-container::-webkit-scrollbar-thumb:hover {
-  background: var(--color-primary);
+  background: var(--text-muted);
 }
 
 /* Reduced Motion Support */
