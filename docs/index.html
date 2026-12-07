@@ -4,241 +4,221 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Wasp-TX - Web Control Center</title>
-  <link rel="stylesheet" href="css/style.css">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
-  
-  <!-- Leaflet CSS for Map -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+
+  <!-- Leaflet Map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 </head>
 <body>
-  <div class="glow-bg"></div>
-  
-  <header>
+  <a href="#main-content" class="skip-link" data-i18n="skip_to_content">Aller au contenu principal</a>
+  <div class="glow-bg" aria-hidden="true"></div>
+
+  <header class="app-header">
     <div class="logo-container">
-      <div class="antenna-icon">
-        <svg class="antenna-svg" viewBox="0 0 50 50" width="45" height="45">
-          <circle class="antenna-wave wave-1" cx="25" cy="14" r="8" fill="none" stroke="var(--color-primary)" stroke-width="1.5" />
-          <circle class="antenna-wave wave-2" cx="25" cy="14" r="16" fill="none" stroke="var(--color-primary)" stroke-width="1.5" />
-          <circle class="antenna-wave wave-3" cx="25" cy="14" r="24" fill="none" stroke="var(--color-primary)" stroke-width="1.5" />
-          <line x1="25" y1="25" x2="15" y2="45" stroke="var(--text-main)" stroke-width="2" stroke-linecap="round" />
-          <line x1="25" y1="25" x2="35" y2="45" stroke="var(--text-main)" stroke-width="2" stroke-linecap="round" />
-          <line x1="12" y1="45" x2="38" y2="45" stroke="var(--text-main)" stroke-width="2" stroke-linecap="round" />
-          <line x1="20" y1="35" x2="30" y2="35" stroke="var(--text-main)" stroke-width="1.5" stroke-linecap="round" />
-          <line x1="15" y1="45" x2="30" y2="35" stroke="var(--text-main)" stroke-width="1" stroke-linecap="round" />
-          <line x1="35" y1="45" x2="20" y2="35" stroke="var(--text-main)" stroke-width="1" stroke-linecap="round" />
-          <line x1="20" y1="35" x2="25" y2="25" stroke="var(--text-main)" stroke-width="1" stroke-linecap="round" />
-          <line x1="30" y1="35" x2="25" y2="25" stroke="var(--text-main)" stroke-width="1" stroke-linecap="round" />
-          <line x1="25" y1="25" x2="25" y2="14" stroke="var(--text-main)" stroke-width="2" stroke-linecap="round" />
-          <circle cx="25" cy="14" r="3" fill="var(--color-primary)" />
-          <circle cx="25" cy="14" r="6" fill="var(--color-primary)" opacity="0.4" class="bulb-glow" />
+      <div class="antenna-icon" aria-hidden="true">
+        <svg class="antenna-svg" viewBox="0 0 50 50" width="44" height="44">
+          <circle class="antenna-wave wave-1" cx="25" cy="14" r="8" fill="none" stroke-width="1.5" />
+          <circle class="antenna-wave wave-2" cx="25" cy="14" r="16" fill="none" stroke-width="1.5" />
+          <circle class="antenna-wave wave-3" cx="25" cy="14" r="24" fill="none" stroke-width="1.5" />
+          <line x1="25" y1="25" x2="15" y2="45" stroke-width="2" stroke-linecap="round" />
+          <line x1="25" y1="25" x2="35" y2="45" stroke-width="2" stroke-linecap="round" />
+          <line x1="12" y1="45" x2="38" y2="45" stroke-width="2" stroke-linecap="round" />
+          <line x1="20" y1="35" x2="30" y2="35" stroke-width="1.5" stroke-linecap="round" />
+          <line x1="15" y1="45" x2="30" y2="35" stroke-width="1" stroke-linecap="round" />
+          <line x1="35" y1="45" x2="20" y2="35" stroke-width="1" stroke-linecap="round" />
+          <line x1="20" y1="35" x2="25" y2="25" stroke-width="1" stroke-linecap="round" />
+          <line x1="30" y1="35" x2="25" y2="25" stroke-width="1" stroke-linecap="round" />
+          <line x1="25" y1="25" x2="25" y2="14" stroke-width="2" stroke-linecap="round" />
+          <circle cx="25" cy="14" r="3" />
+          <circle cx="25" cy="14" r="6" opacity="0.4" class="bulb-glow" />
         </svg>
       </div>
-      <div>
-        <h1 data-i18n="header_title">WASP-TX</h1>
+      <div class="brand-text">
+        <h1 class="app-title" data-i18n="header_title">WASP-TX</h1>
         <p class="subtitle" data-i18n="header_subtitle">WASP Web Control Center v1.0.6</p>
       </div>
     </div>
+
     <div class="header-right">
-      <div class="lang-selector">
-        <button id="btn-lang-fr" class="btn-lang active">FR</button>
-        <button id="btn-lang-en" class="btn-lang">EN</button>
+      <div class="lang-selector" role="group" data-i18n-aria-label="aria_lang_selector" aria-label="Sélecteur de langue">
+        <button type="button" id="btn-lang-fr" class="btn-lang active" aria-pressed="true">FR</button>
+        <button type="button" id="btn-lang-en" class="btn-lang" aria-pressed="false">EN</button>
       </div>
-      <div id="conn-badge" class="badge disconnected" data-i18n="conn_disconnected">Déconnecté</div>
+      <div id="conn-badge" class="badge disconnected" role="status" aria-live="polite" data-i18n="conn_disconnected">Déconnecté</div>
     </div>
   </header>
 
-  <main class="dashboard-grid">
-    <!-- Left Column: Serial Link + Web Flasher -->
-    <div class="column-stack">
-      <!-- 1. PANNEAU DE CONNEXION SÉRIE -->
-      <section class="card connection-panel">
-        <h2 data-i18n="conn_title">🔌 USB Serial Link</h2>
-        <div class="card-content">
-          <div class="form-group">
-            <label for="baudrate" data-i18n="conn_baudrate">Vitesse de transmission (Baud) :</label>
-            <select id="baudrate">
-              <option value="9600">9600</option>
-              <option value="19200">19200</option>
-              <option value="38400">38400</option>
-              <option value="57600">57600</option>
-              <option value="115200" selected>115200</option>
-              <option value="230400">230400</option>
-              <option value="460800">460800</option>
-              <option value="921600">921600</option>
-            </select>
-          </div>
-          <div class="button-group-row" style="margin-top: 1.5rem;">
-            <button id="btn-connect" class="btn btn-primary" data-i18n="conn_connect">Connexion</button>
-            <button id="btn-disconnect" class="btn btn-danger" data-i18n="conn_disconnect" disabled>Déconnexion</button>
-          </div>
-          <div class="port-info text-secondary" style="margin-top: 1rem;">
-            <span data-i18n="conn_status_label">Statut :</span> <span id="lbl-port-name" data-i18n="conn_no_device">Aucun appareil connecté</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- 3. FLASHER ESP WEB TOOLS -->
-      <section class="card config-panel">
-        <h2 data-i18n="flasher_title">⚡ Web Flasher Wasp-TX</h2>
-        <div class="card-content">
-          <p class="description" style="margin-bottom: 1rem;" data-i18n="flasher_desc">Flashez directement le firmware sur la carte ESP32 depuis le navigateur.</p>
-          <div class="form-group">
-            <label for="board-select" data-i18n="flasher_board">Sélection de la carte :</label>
-            <select id="board-select">
-              <option value="manifest_v1_1.json" selected>T-Beam V1.1 (AXP192)</option>
-              <option value="manifest_v1_2.json">T-Beam V1.2 (AXP2101)</option>
-            </select>
-          </div>
-          <div class="form-group" style="margin-top: 0.8rem;">
-            <label for="flash-band-select" data-i18n="flasher_band">Fréquence cible :</label>
-            <select id="flash-band-select">
-              <option value="868" selected>868 MHz (Europe)</option>
-              <option value="433">433 MHz</option>
-            </select>
-          </div>
-          <div class="button-group-row" style="margin-top: 1rem;">
-            <button id="btn-flash" class="btn btn-primary" style="width: 100%;" data-i18n="flasher_btn">Flasher la carte</button>
-          </div>
-          
-          <div id="flash-progress-container" class="progress-container hidden" style="margin-top: 0.8rem;">
-            <div class="progress-bar-wrapper">
-              <div id="flash-progress-bar" class="progress-bar"></div>
-            </div>
-            <div class="progress-text">
-              <span data-i18n="flash_status_label">Statut :</span> <span id="lbl-flash-status" data-i18n="flash_status_waiting">Attente...</span> (<span id="lbl-flash-percent">0%</span>)
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <!-- 2. CONFIGURATION DE LA RADIO (AT COMMANDS) -->
-    <section class="card config-panel">
-      <h2 data-i18n="radio_title">⚙️ Radio Settings</h2>
+  <main id="main-content" class="workspace-grid">
+    <!-- 1. LIAISON SÉRIE USB -->
+    <section class="card connection-panel col-span-4">
+      <h2 class="card-title" data-i18n="conn_title">🔌 Liaison Série USB</h2>
       <div class="card-content">
         <div class="form-group">
-          <label for="input-freq" data-i18n="radio_freq">FREQUENCY (MHZ):</label>
-          <div class="input-with-unit">
-            <input type="number" id="input-freq" min="400" max="900" step="0.001" placeholder="Ex: 869.525" disabled>
-            <span class="unit">MHz</span>
-          </div>
-          <div class="preset-buttons" style="margin-top: 0.5rem; display: flex; gap: 0.5rem;">
-            <button id="btn-preset-868" class="btn btn-secondary btn-sm" style="flex: 1; font-size: 0.75rem;" disabled>Preset 868 MHz</button>
-            <button id="btn-preset-433" class="btn btn-secondary btn-sm" style="flex: 1; font-size: 0.75rem;" disabled>Preset 433 MHz</button>
-          </div>
-        </div>
-        
-        <div class="form-group">
-          <label for="select-sf" data-i18n="radio_sf">SPREADING FACTOR (SF):</label>
-          <select id="select-sf" disabled>
-            <option value="6">SF6</option>
-            <option value="7">SF7</option>
-            <option value="8" selected>SF8</option>
-            <option value="9">SF9</option>
-            <option value="10">SF10</option>
-            <option value="11">SF11</option>
-            <option value="12">SF12</option>
+          <label for="baudrate" data-i18n="conn_baudrate">Vitesse de transmission (Baud) :</label>
+          <select id="baudrate">
+            <option value="9600">9600</option>
+            <option value="19200">19200</option>
+            <option value="38400">38400</option>
+            <option value="57600">57600</option>
+            <option value="115200" selected>115200</option>
+            <option value="230400">230400</option>
+            <option value="460800">460800</option>
+            <option value="921600">921600</option>
           </select>
         </div>
 
-        <div class="form-group">
-          <label for="select-bw" data-i18n="radio_bw">BANDWIDTH (BW):</label>
-          <select id="select-bw" disabled>
-            <option value="7.8">7.8 kHz</option>
-            <option value="10.4">10.4 kHz</option>
-            <option value="15.6">15.6 kHz</option>
-            <option value="20.8">20.8 kHz</option>
-            <option value="31.25">31.25 kHz</option>
-            <option value="41.7">41.7 kHz</option>
-            <option value="62.5">62.5 kHz</option>
-            <option value="125">125.0 kHz</option>
-            <option value="250" selected>250.0 kHz</option>
-            <option value="500">500.0 kHz</option>
-          </select>
+        <div class="button-group-row">
+          <button type="button" id="btn-connect" class="btn btn-primary" data-i18n="conn_connect">Connexion</button>
+          <button type="button" id="btn-disconnect" class="btn btn-danger" data-i18n="conn_disconnect" disabled>Déconnexion</button>
         </div>
 
-        <div class="form-group">
-          <label for="select-power" data-i18n="radio_power">POWER (dBm):</label>
-          <select id="select-power" disabled>
-            <option value="2">2 dBm (Min)</option>
-            <option value="5">5 dBm</option>
-            <option value="10">10 dBm (Eco)</option>
-            <option value="14">14 dBm</option>
-            <option value="17" selected>17 dBm (Default)</option>
-            <option value="20">20 dBm (Max boost)</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label for="select-crc" data-i18n="radio_crc">CRC CONTROL:</label>
-          <select id="select-crc" disabled>
-            <option value="0">Désactivé (Option B / Soft)</option>
-            <option value="1" selected>Activé - CCITT (Option A / Hard)</option>
-          </select>
-        </div>
-
-        <div class="button-group-grid" style="margin-top: 1rem;">
-          <button id="btn-read-cfg" class="btn btn-secondary" data-i18n="btn_refresh" disabled>REFRESH</button>
-          <button id="btn-write-cfg" class="btn btn-accent" data-i18n="btn_write" disabled>APPLY</button>
-          <button id="btn-save-cfg" class="btn btn-success" data-i18n="btn_save" disabled>SAVE NVS</button>
-          <button id="btn-reset-cfg" class="btn btn-danger" data-i18n="btn_reset" disabled>FACTORY RESET</button>
+        <div class="port-info text-secondary">
+          <span data-i18n="conn_status_label">Statut :</span>
+          <span id="lbl-port-name" data-i18n="conn_no_device">Aucun appareil connecté</span>
         </div>
       </div>
     </section>
 
-    <!-- 3. TRACKER SETTINGS (AT COMMANDS) -->
-    <section class="card config-panel">
-      <h2 data-i18n="tracker_title">🛸 Tracker Settings</h2>
+    <!-- 2. CONFIGURATION DE LA RADIO -->
+    <section class="card config-panel col-span-4">
+      <h2 class="card-title" data-i18n="radio_title">⚙️ Configuration Radio</h2>
       <div class="card-content">
         <div class="form-group">
-          <label for="input-tracker-id" data-i18n="tracker_id">TRACKER ID (SSID NUM):</label>
-          <input type="number" id="input-tracker-id" min="0" max="255" placeholder="Ex: 1" disabled>
-        </div>
-
-        <div class="form-group">
-          <label for="select-tracker-type" data-i18n="tracker_type">TRACKER TYPE (SSID TYPE):</label>
-          <select id="select-tracker-type" disabled>
-            <option value="0">FX</option>
-            <option value="1">MF</option>
-            <option value="2">BALLOON</option>
-            <option value="3">OTHER</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label for="input-apid" data-i18n="tracker_apid">APID (0-255):</label>
-          <input type="number" id="input-apid" min="0" max="255" placeholder="Ex: 10" disabled>
-        </div>
-
-        <div class="form-group">
-          <label for="input-interval" data-i18n="tracker_interval">TX INTERVAL (sec):</label>
+          <label for="input-freq" data-i18n="radio_freq">FRÉQUENCE (MHZ) :</label>
           <div class="input-with-unit">
-            <input type="number" id="input-interval" min="1" max="3600" placeholder="Ex: 1" disabled>
+            <input type="number" id="input-freq" min="400" max="900" step="0.001" placeholder="Ex: 869.525" autocomplete="off" spellcheck="false" disabled>
+            <span class="unit">MHz</span>
+          </div>
+          <div class="preset-buttons">
+            <button type="button" id="btn-preset-868" class="btn btn-secondary btn-sm" disabled>Preset 868 MHz</button>
+            <button type="button" id="btn-preset-433" class="btn btn-secondary btn-sm" disabled>Preset 433 MHz</button>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="select-sf" data-i18n="radio_sf">SPREADING FACTOR (SF) :</label>
+            <select id="select-sf" disabled>
+              <option value="6">SF6</option>
+              <option value="7">SF7</option>
+              <option value="8" selected>SF8</option>
+              <option value="9">SF9</option>
+              <option value="10">SF10</option>
+              <option value="11">SF11</option>
+              <option value="12">SF12</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="select-bw" data-i18n="radio_bw">BANDE PASSANTE (BW) :</label>
+            <select id="select-bw" disabled>
+              <option value="7.8">7.8 kHz</option>
+              <option value="10.4">10.4 kHz</option>
+              <option value="15.6">15.6 kHz</option>
+              <option value="20.8">20.8 kHz</option>
+              <option value="31.25">31.25 kHz</option>
+              <option value="41.7">41.7 kHz</option>
+              <option value="62.5">62.5 kHz</option>
+              <option value="125">125.0 kHz</option>
+              <option value="250" selected>250.0 kHz</option>
+              <option value="500">500.0 kHz</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="select-power" data-i18n="radio_power">PUISSANCE D'ÉMISSION :</label>
+            <select id="select-power" disabled>
+              <option value="2">2 dBm (Min)</option>
+              <option value="5">5 dBm</option>
+              <option value="10">10 dBm (Eco)</option>
+              <option value="14">14 dBm</option>
+              <option value="17" selected>17 dBm (Default)</option>
+              <option value="20">20 dBm (Max boost)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="select-crc" data-i18n="radio_crc">CRC MATÉRIEL :</label>
+            <select id="select-crc" disabled>
+              <option value="0">Désactivé (Option B / Soft)</option>
+              <option value="1" selected>Activé - CCITT (Option A / Hard)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="button-group-grid">
+          <button type="button" id="btn-read-cfg" class="btn btn-secondary" data-i18n="btn_refresh" disabled>RAFRAÎCHIR</button>
+          <button type="button" id="btn-write-cfg" class="btn btn-accent" data-i18n="btn_write" disabled>APPLIQUER</button>
+          <button type="button" id="btn-save-cfg" class="btn btn-success" data-i18n="btn_save" disabled>SAUVEGARDER FLASH</button>
+          <button type="button" id="btn-reset-cfg" class="btn btn-danger" data-i18n="btn_reset" disabled>RÉINITIALISER</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. RÉGLAGES TRACKER -->
+    <section class="card config-panel col-span-4">
+      <h2 class="card-title" data-i18n="tracker_title">🛸 Réglages Tracker</h2>
+      <div class="card-content">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="input-tracker-id" data-i18n="tracker_id">TRACKER ID (SSID NUM) :</label>
+            <input type="number" id="input-tracker-id" min="0" max="255" placeholder="Ex: 1" autocomplete="off" spellcheck="false" disabled>
+          </div>
+
+          <div class="form-group">
+            <label for="select-tracker-type" data-i18n="tracker_type">TRACKER TYPE (SSID TYPE) :</label>
+            <select id="select-tracker-type" disabled>
+              <option value="0">FX</option>
+              <option value="1">MF</option>
+              <option value="2">BALLOON</option>
+              <option value="3">OTHER</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="input-apid" data-i18n="tracker_apid">APPLICATION ID (APID) :</label>
+          <input type="number" id="input-apid" min="0" max="255" placeholder="Ex: 10" autocomplete="off" spellcheck="false" disabled>
+        </div>
+
+        <div class="form-group">
+          <label for="input-interval" data-i18n="tracker_interval">INTERVALLE D'ENVOI (SEC) :</label>
+          <div class="input-with-unit">
+            <input type="number" id="input-interval" min="1" max="3600" placeholder="Ex: 1" autocomplete="off" spellcheck="false" disabled>
             <span class="unit">sec</span>
           </div>
         </div>
 
-        <div class="button-group-grid" style="margin-top: 1.5rem;">
-          <button id="btn-read-tracker" class="btn btn-secondary" data-i18n="btn_refresh" disabled>REFRESH</button>
-          <button id="btn-write-tracker" class="btn btn-accent" data-i18n="btn_write" disabled>APPLY</button>
+        <div class="button-group-grid">
+          <button type="button" id="btn-read-tracker" class="btn btn-secondary" data-i18n="btn_refresh" disabled>RAFRAÎCHIR</button>
+          <button type="button" id="btn-write-tracker" class="btn btn-accent" data-i18n="btn_write" disabled>APPLIQUER</button>
         </div>
       </div>
     </section>
 
-    <!-- 4. LIVE TELEMETRY WIDGETS -->
-    <section class="card stats-panel full-width">
-      <h2 data-i18n="decrypted_title">📡 Télémétrie Wasp Décryptée</h2>
-      <div class="card-content stats-content">
-        <div class="mini-stats">
+    <!-- 4. TÉLÉMÉTRIE WASP DÉCRYPTÉE -->
+    <section class="card stats-panel col-span-5">
+      <h2 class="card-title" data-i18n="decrypted_title">🛰️ Télémétrie Wasp Décryptée</h2>
+      <div class="card-content">
+        <div class="stat-grid stat-grid-2">
           <div class="stat-box">
             <span class="stat-val" id="stat-alt">--</span>
-            <span class="stat-lbl" data-i18n="lbl_altitude">ALTITUDE (m)</span>
+            <span class="stat-lbl" data-i18n="lbl_altitude">ALTITUDE (M)</span>
           </div>
           <div class="stat-box">
             <span class="stat-val" id="stat-spd">--</span>
-            <span class="stat-lbl" data-i18n="lbl_speed">VITESSE (km/h)</span>
+            <span class="stat-lbl" data-i18n="lbl_speed">VITESSE (KM/H)</span>
           </div>
           <div class="stat-box">
             <span class="stat-val" id="stat-sat">--</span>
@@ -253,107 +233,140 @@
             <span class="stat-lbl" data-i18n="lbl_battery">BATTERIE (V)</span>
           </div>
           <div class="stat-box">
-            <span class="stat-val" id="stat-fix">--</span>
+            <span class="stat-val stat-val--compact" id="stat-fix">--</span>
             <span class="stat-lbl" data-i18n="lbl_gps_fix">FIX GPS</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. MAP DASHBOARD -->
-    <section class="card map-panel full-width">
+    <!-- 5. CARTE GPS LIVE -->
+    <section class="card map-panel col-span-7">
       <div class="card-header">
-        <h2 data-i18n="map_title">🗺️ Position GPS Live</h2>
+        <h2 class="card-title" data-i18n="map_title">🗺️ Position GPS Live</h2>
         <div class="header-actions">
-          <label class="checkbox-container" style="font-size: 0.8rem; display: flex; align-items: center; gap: 0.4rem; cursor: pointer; color: var(--text-secondary);">
+          <label class="checkbox-container">
             <input type="checkbox" id="chk-auto-center" checked>
             <span data-i18n="map_auto_center">Auto-Centrer</span>
           </label>
         </div>
       </div>
       <div class="card-content">
-        <div id="map" style="height: 350px; border-radius: 8px; background: #222; border: 1px solid var(--bg-card-border); z-index: 1;"></div>
+        <div id="map" class="map-canvas"></div>
       </div>
     </section>
 
-    <!-- 6. RAW NECTARMC FRAMES TABLE -->
-    <section class="card telemetry-panel full-width">
+    <!-- 6. WEB FLASHER WASP-TX -->
+    <section class="card config-panel col-span-12">
+      <h2 class="card-title" data-i18n="flasher_title">⚡ Web Flasher Wasp-TX</h2>
+      <div class="card-content">
+        <div class="maintenance-bar">
+          <div class="maintenance-intro">
+            <p class="description" data-i18n="flasher_desc">Flashez directement le firmware sur la carte ESP32 depuis le navigateur.</p>
+          </div>
+          <div class="form-group">
+            <label for="board-select" data-i18n="flasher_board">Sélection de la carte :</label>
+            <select id="board-select">
+              <option value="manifest_v1_1.json" selected>T-Beam V1.1 (AXP192)</option>
+              <option value="manifest_v1_2.json">T-Beam V1.2 (AXP2101)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="flash-band-select" data-i18n="flasher_band">Fréquence cible :</label>
+            <select id="flash-band-select">
+              <option value="868" selected data-i18n="flasher_band_868">868 MHz (Europe)</option>
+              <option value="433" data-i18n="flasher_band_433">433 MHz</option>
+            </select>
+          </div>
+          <div class="maintenance-action">
+            <button type="button" id="btn-flash" class="btn btn-primary btn-full" data-i18n="flasher_btn">Flasher la carte</button>
+          </div>
+        </div>
+
+        <div id="flash-progress-container" class="progress-container hidden" aria-live="polite">
+          <div class="progress-bar-wrapper">
+            <div id="flash-progress-bar" class="progress-bar"></div>
+          </div>
+          <div class="progress-text">
+            <span data-i18n="flash_status_label">Statut :</span>
+            <strong id="lbl-flash-status" data-i18n="flash_status_waiting">Attente…</strong>
+            (<span id="lbl-flash-percent">0%</span>)
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. TRAMES NECTARMC LIVE -->
+    <section class="card telemetry-panel col-span-12">
       <div class="card-header">
-        <h2 data-i18n="table_title">Live received frames (NectarMC)</h2>
+        <h2 class="card-title" data-i18n="table_title">📋 Trames reçues en direct (NectarMC)</h2>
         <div class="header-actions">
-          <button id="btn-export-telemetry" class="btn btn-success btn-sm" data-i18n="btn_export">EXPORT CSV</button>
-          <button id="btn-clear-telemetry" class="btn btn-secondary btn-sm" data-i18n="btn_clear">CLEAR</button>
+          <button type="button" id="btn-export-telemetry" class="btn btn-success btn-sm" data-i18n="btn_export">Exporter CSV</button>
+          <button type="button" id="btn-clear-telemetry" class="btn btn-secondary btn-sm" data-i18n="btn_clear">Effacer</button>
         </div>
       </div>
       <div class="card-content table-container">
         <table id="table-telemetry">
           <thead>
             <tr>
-              <th data-i18n="th_index">INDEX</th>
-              <th data-i18n="th_timestamp">TIMESTAMP</th>
-              <th data-i18n="th_tracker">TRACKER (SSID)</th>
-              <th data-i18n="th_latitude">LATITUDE</th>
-              <th data-i18n="th_longitude">LONGITUDE</th>
-              <th data-i18n="th_altitude">ALTITUDE</th>
-              <th data-i18n="th_battery">BATTERIE</th>
+              <th data-i18n="th_index">Index</th>
+              <th data-i18n="th_timestamp">Horodatage</th>
+              <th data-i18n="th_tracker">Tracker (SSID)</th>
+              <th data-i18n="th_latitude">Latitude</th>
+              <th data-i18n="th_longitude">Longitude</th>
+              <th data-i18n="th_altitude">Altitude</th>
+              <th data-i18n="th_battery">Batterie</th>
               <th data-i18n="th_crc">CRC</th>
-              <th data-i18n="th_payload">PAYLOAD (HEX)</th>
+              <th data-i18n="th_payload">Charge Utile (Hex)</th>
             </tr>
           </thead>
           <tbody id="telemetry-tbody">
             <tr id="row-empty">
-              <td id="lbl-empty-telemetry" colspan="9" class="text-center text-secondary" data-i18n="table_empty">No frames received yet. Connect the serial port and power on your trackers.</td>
+              <td id="lbl-empty-telemetry" colspan="9" class="text-center text-secondary cell-empty" data-i18n="table_empty">Aucune trame reçue pour l'instant. Connectez le port série et allumez vos émetteurs.</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <!-- 7. TERMINAL DE COMMANDES SÉRIE -->
-    <section class="card terminal-panel full-width">
+    <!-- 8. TERMINAL DE COMMANDES SÉRIE -->
+    <section class="card terminal-panel col-span-12">
       <div class="card-header">
-        <h2 data-i18n="terminal_title">📟 Console & Terminal</h2>
-        <button id="btn-clear-terminal" class="btn btn-secondary btn-sm" data-i18n="btn_clear">CLEAR</button>
+        <h2 class="card-title" data-i18n="terminal_title">📟 Console & Terminal</h2>
+        <button type="button" id="btn-clear-terminal" class="btn btn-secondary btn-sm" data-i18n="btn_clear">Effacer</button>
       </div>
       <div class="card-content terminal-dashboard">
         <div class="terminal-log-section">
-          <div id="terminal-logs" class="terminal-view"></div>
+          <div id="terminal-logs" class="terminal-view" aria-live="off"></div>
           <form id="terminal-form" class="terminal-input-row">
-            <span class="prompt">&gt;</span>
-            <input type="text" id="terminal-input" data-i18n-placeholder="terminal_placeholder" placeholder="Type an AT command (e.g. AT, AT+DEBUG, AT+BINUSB)..." disabled>
-            <button type="submit" id="btn-send" class="btn btn-secondary" data-i18n="btn_send" disabled>SEND</button>
+            <span class="prompt" aria-hidden="true">&gt;</span>
+            <label for="terminal-input" class="sr-only" data-i18n="terminal_placeholder">Commande AT</label>
+            <input type="text" id="terminal-input" data-i18n-placeholder="terminal_placeholder" placeholder="Tapez une commande AT (ex: AT, AT+FREQ?, AT+CFG)…" autocomplete="off" spellcheck="false" disabled>
+            <button type="submit" id="btn-send" class="btn btn-secondary btn-sm" data-i18n="btn_send" disabled>Envoyer</button>
           </form>
         </div>
+
         <div class="at-helper-panel">
           <div class="at-helper-header">
-            <span class="at-helper-title" data-i18n="at_helper">📋 AT COMMAND CHEATSHEET</span>
+            <span class="at-helper-title" data-i18n="at_helper_title">📋 Aide-Mémoire AT</span>
           </div>
-          <div class="at-helper-list" id="at-helper-list">
-            <!-- Dynamically populated via JS -->
-          </div>
-
-          </div>
+          <div class="at-helper-list" id="at-helper-list"></div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <p>&copy; 2026 Wasp-TX Project - <span data-i18n="footer_credit">Conçu et développé par</span> <a href="https://github.com/axpaul" target="_blank" style="color: var(--color-primary); text-decoration: none; font-weight: 600;">Paul Miailhe (axpaul)</a> | <a href="https://github.com/axpaul/Wasp-TX-TTGO" target="_blank" style="color: var(--color-accent); text-decoration: none; font-weight: 600; margin: 0 5px;">Wasp-TX (GitHub)</a> | <a href="https://github.com/axpaul/Nectar-RxStation-LoRa32" target="_blank" style="color: var(--color-cyan); text-decoration: none; font-weight: 600; margin: 0 5px;">Nectar RX Station (GitHub)</a> | <a href="https://github.com/mlavardin/NectarMC" target="_blank" style="color: var(--color-primary); text-decoration: none; font-weight: 600; margin-left: 5px;">NectarMC</a></p>
+  <footer class="app-footer">
+    <p>
+      &copy; 2026 Wasp-TX Project —
+      <span data-i18n="footer_credit">Conçu et développé par</span>
+      <a href="https://github.com/axpaul" target="_blank" rel="noopener noreferrer" class="footer-link footer-link--primary">Paul Miailhe (axpaul)</a> |
+      <a href="https://github.com/axpaul/Wasp-TX-TTGO" target="_blank" rel="noopener noreferrer" class="footer-link footer-link--accent">Wasp-TX (GitHub)</a> |
+      <a href="https://github.com/axpaul/Nectar-RxStation-LoRa32" target="_blank" rel="noopener noreferrer" class="footer-link footer-link--cyan">Nectar RX Station (GitHub)</a> |
+      <a href="https://github.com/mlavardin/NectarMC" target="_blank" rel="noopener noreferrer" class="footer-link footer-link--primary">NectarMC</a>
+    </p>
   </footer>
 
-  <!-- Leaflet JS -->
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  
-  <script type="module" src="js/translate.js?v=1.1.3"></script>
-  <script type="module" src="js/app.js?v=1.1.3"></script>
-  <script type="module" src="js/serial.js?v=1.1.3"></script>
-  <script>
-    // Hover effects for AT commands
-    document.querySelectorAll('.at-command-item').forEach(item => {
-      item.addEventListener('mouseenter', () => item.style.background = 'rgba(255,255,255,0.05)');
-      item.addEventListener('mouseleave', () => item.style.background = 'transparent');
-    });
-  </script>
+  <script type="module" src="js/app/WaspTxApp.js"></script>
 </body>
 </html>
