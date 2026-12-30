@@ -1,0 +1,106 @@
+{
+  "name": "wasp-tx",
+  "variants": [
+    {
+      "env": "tbeam_v1_1_868",
+      "board": "tbeam-v1.1",
+      "band": "868"
+    },
+    {
+      "env": "tbeam_v1_1_433",
+      "board": "tbeam-v1.1",
+      "band": "433"
+    },
+    {
+      "env": "tbeam_v1_2_868",
+      "board": "tbeam-v1.2",
+      "band": "868"
+    },
+    {
+      "env": "tbeam_v1_2_433",
+      "board": "tbeam-v1.2",
+      "band": "433"
+    }
+  ],
+  "archive": [
+    {
+      "version": "v1.2.0",
+      "date": "2026-07-07",
+      "commit": "253109f69e109e33646fb32567865ba2835c398b",
+      "builds": [
+        {
+          "board": "tbeam-v1.1",
+          "band": "868",
+          "parts": [
+            {
+              "offset": 4096,
+              "source": "docs/binaries/tbeam_v1_1/bootloader.bin"
+            },
+            {
+              "offset": 32768,
+              "source": "docs/binaries/tbeam_v1_1/partitions.bin"
+            },
+            {
+              "offset": 65536,
+              "source": "docs/binaries/tbeam_v1_1/firmware_868.bin"
+            }
+          ]
+        },
+        {
+          "board": "tbeam-v1.1",
+          "band": "433",
+          "parts": [
+            {
+              "offset": 4096,
+              "source": "docs/binaries/tbeam_v1_1/bootloader.bin"
+            },
+            {
+              "offset": 32768,
+              "source": "docs/binaries/tbeam_v1_1/partitions.bin"
+            },
+            {
+              "offset": 65536,
+              "source": "docs/binaries/tbeam_v1_1/firmware_433.bin"
+            }
+          ]
+        },
+        {
+          "board": "tbeam-v1.2",
+          "band": "868",
+          "parts": [
+            {
+              "offset": 4096,
+              "source": "docs/binaries/tbeam_v1_2/bootloader.bin"
+            },
+            {
+              "offset": 32768,
+              "source": "docs/binaries/tbeam_v1_2/partitions.bin"
+            },
+            {
+              "offset": 65536,
+              "source": "docs/binaries/tbeam_v1_2/firmware_868.bin"
+            }
+          ]
+        },
+        {
+          "board": "tbeam-v1.2",
+          "band": "433",
+          "parts": [
+            {
+              "offset": 4096,
+              "source": "docs/binaries/tbeam_v1_2/bootloader.bin"
+            },
+            {
+              "offset": 32768,
+              "source": "docs/binaries/tbeam_v1_2/partitions.bin"
+            },
+            {
+              "offset": 65536,
+              "source": "docs/binaries/tbeam_v1_2/firmware_433.bin"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

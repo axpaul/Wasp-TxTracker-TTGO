@@ -16,6 +16,7 @@ DOCS_DIR = Path(__file__).resolve().parent.parent / "docs"
 SHARED_CSS = ["tokens.css", "base.css", "components.css", "layout.css"]
 SHARED_CORE_JS = [
     "EspFlasher.js",
+    "FirmwareCatalog.js",
     "FrameDecoder.js",
     "I18nManager.js",
     "MapView.js",

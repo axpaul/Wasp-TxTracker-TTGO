@@ -8,7 +8,7 @@ import { ESPLoader, Transport } from 'https://cdn.jsdelivr.net/npm/esptool-js@0.
 export class EspFlasher {
   /**
    * Flashes one or more firmware binary segments onto an ESP32 via Web Serial.
-   * @param {Array<{url: string, address: number}>} files
+   * @param {Array<{url: string, address: number, sha256?: string}>} files
    * @param {Object} [options]
    * @param {number} [options.baudrate=115200]
    * @param {boolean} [options.cacheBust=true]
@@ -64,6 +64,11 @@ export class EspFlasher {
             throw new Error(`Impossible de récupérer ${segment.url} (${response.statusText})`);
           }
           const buffer = await response.arrayBuffer();
+          if (segment.sha256) {
+            const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', buffer));
+            const hex = Array.from(digest, (b) => b.toString(16).padStart(2, '0')).join('');
+            if (hex !== segment.sha256) throw new Error(`Fichier corrompu : ${segment.url}`);
+          }
           return {
             data: new Uint8Array(buffer),
             address: segment.address

@@ -7,6 +7,7 @@ import { I18nManager } from '../core/I18nManager.js';
 import { SerialPortManager } from '../core/SerialPortManager.js';
 import { FrameStreamParser, bytesToHex, decodeWaspPayload } from '../core/FrameDecoder.js';
 import { EspFlasher } from '../core/EspFlasher.js';
+import { FirmwarePicker } from '../core/FirmwareCatalog.js';
 import { TerminalView } from '../core/TerminalView.js';
 import { MapView } from '../core/MapView.js';
 
@@ -46,6 +47,7 @@ class WaspTxApp {
     this.liveView = null;
     this.tableView = null;
     this.terminal = null;
+    this.firmwarePicker = null;
     this.currentPortName = '';
     this.dom = {};
   }
@@ -71,11 +73,21 @@ class WaspTxApp {
       onSend: (cmd) => this.sendAtCommand(cmd)
     });
 
+    this.firmwarePicker = new FirmwarePicker({
+      versionSelect: this.dom.flashVersionSelect,
+      bandSelect: this.dom.flashBandSelect,
+      boardSelect: this.dom.boardSelect,
+      flashButton: this.dom.btnFlash,
+      downloadLink: this.dom.linkFlashDownload,
+      translate: (key, rep) => this.i18n.t(key, rep)
+    });
+
     this.bindModuleEvents();
     this.bindDomEvents();
 
     this.i18n.init();
     this.updateConnectionUI(false);
+    this.firmwarePicker.load();
     this.terminal.renderHelperCommands(AT_COMMANDS_HELP, (k) => this.i18n.t(k));
   }
 
@@ -121,6 +133,8 @@ class WaspTxApp {
       atHelperList: document.getElementById('at-helper-list'),
 
       btnFlash: document.getElementById('btn-flash'),
+      linkFlashDownload: document.getElementById('link-flash-download'),
+      flashVersionSelect: document.getElementById('flash-version-select'),
       boardSelect: document.getElementById('board-select'),
       flashBandSelect: document.getElementById('flash-band-select'),
       flashProgressContainer: document.getElementById('flash-progress-container'),
@@ -151,6 +165,7 @@ class WaspTxApp {
     });
 
     window.addEventListener('lang-changed', () => {
+      this.firmwarePicker.render();
       this.updateConnectionUI(this.serial.isConnected, this.currentPortName);
       this.terminal.renderHelperCommands(AT_COMMANDS_HELP, (k) => this.i18n.t(k));
     });
@@ -287,24 +302,17 @@ class WaspTxApp {
       return;
     }
 
-    const boardVal = this.dom.boardSelect?.value || 'manifest_v1_1.json';
-    const bandVal = this.dom.flashBandSelect?.value || '868';
-    const dir = boardVal === 'manifest_v1_2.json' ? 'tbeam_v1_2' : 'tbeam_v1_1';
+    const selection = this.firmwarePicker.getSelection();
+    if (!selection) return;
 
-    const files = [
-      { url: `binaries/${dir}/bootloader.bin`, address: 0x1000 },
-      { url: `binaries/${dir}/partitions.bin`, address: 0x8000 },
-      { url: `binaries/${dir}/firmware_${bandVal}.bin`, address: 0x10000 }
-    ];
-
-    if (this.dom.btnFlash) this.dom.btnFlash.disabled = true;
+    this.firmwarePicker.setBusy(true);
     this.dom.flashProgressContainer?.classList.remove('hidden');
     if (this.dom.lblFlashStatus) this.dom.lblFlashStatus.textContent = this.i18n.t('flash_status_connecting');
     if (this.dom.lblFlashPercent) this.dom.lblFlashPercent.textContent = '0%';
     if (this.dom.flashProgressBar) this.dom.flashProgressBar.style.width = '0%';
 
     try {
-      await this.flasher.flashFiles(files, {
+      await this.flasher.flashFiles(selection.segments, {
         cacheBust: false,
         onProgress: (percent, statusKey, extra) => {
           if (this.dom.lblFlashPercent) this.dom.lblFlashPercent.textContent = `${percent}%`;
@@ -322,7 +330,7 @@ class WaspTxApp {
       if (this.dom.lblFlashStatus) this.dom.lblFlashStatus.textContent = this.i18n.t('flash_status_failed');
       console.error('Flash failure:', err);
     } finally {
-      if (this.dom.btnFlash) this.dom.btnFlash.disabled = false;
+      this.firmwarePicker.setBusy(false);
     }
   }
 
@@ -490,9 +498,7 @@ class WaspTxApp {
 
     const disabledState = !connected;
     document.querySelectorAll('.config-panel input, .config-panel select, .config-panel button').forEach((el) => {
-      if (el.id !== 'board-select' && el.id !== 'flash-band-select' && el.id !== 'btn-flash') {
-        el.disabled = disabledState;
-      }
+      if (!el.closest('.flasher-panel')) el.disabled = disabledState;
     });
 
     this.terminal.setEnabled(connected);

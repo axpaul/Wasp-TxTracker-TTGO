@@ -3,3 +3,11 @@
 .vscode/c_cpp_properties.json
 .vscode/launch.json
 .vscode/ipch
+
+# Firmware: published by CI (Releases + artifacts), never committed
+/dist/
+/packages/
+/docs/firmware/
+*.bin
+*.elf
+*.zip

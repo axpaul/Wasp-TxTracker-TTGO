@@ -27,7 +27,7 @@ docs/
 │       ├── WaspLiveView.js      # 6 indicateurs de télémétrie décryptée
 │       ├── TelemetryTableView.js# Tableau des trames reçues + export CSV
 │       └── WaspTxApp.js         # Orchestrateur principal (WaspTxApp)
-├── binaries/                    # Firmwares .bin précompilés pour T-Beam v1.1/v1.2 (868/433 MHz)
+├── firmware/                    # Généré par la CI (non versionné) : index.json + binaires de chaque version
 └── index.html                   # Structure sémantique sans style inline
 ```
 
@@ -39,4 +39,5 @@ docs/
 *   **`FrameStreamParser` & `decodeWaspPayload` (`FrameDecoder.js`)** : isolent les trames binaires `0xEB` (format station sol ou bord direct) et décodent la payload binaire télémétrique de 29 octets (issue de `wasp_payload_t` de 33 octets) avec validation CRC16-CCITT et contrôle de cohérence.
 *   **`WaspLiveView` & `MapView`** : mettent à jour les 6 widgets de télémétrie et tracent la position GPS en direct sur Leaflet.
 *   **`TelemetryTableView`** : affiche les 50 dernières trames reçues et gère l'export CSV.
-*   **`EspFlasher`** : flashe les segments `bootloader.bin`, `partitions.bin` et `firmware_*.bin` selon la carte T-Beam sélectionnée.
+*   **`EspFlasher`** : flashe les segments `bootloader.bin`, `partitions.bin` et `firmware_*.bin` selon la carte T-Beam sélectionnée, après contrôle de leur SHA-256.
+*   **`FirmwarePicker` (`FirmwareCatalog.js`)** : remplit la liste des versions à partir de `firmware/index.json`, généré par `scripts/firmware_site.py`.
