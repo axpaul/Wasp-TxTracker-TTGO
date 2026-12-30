@@ -92,13 +92,13 @@ void handleConfigCommand(const char* cmd_in, Stream& responseStream) {
     if (strncmp(cmd, "AT+FREQ=", 8) == 0) {
         float val = atof(cmd + 8);
         if (val >= FREQ_MIN && val <= FREQ_MAX) {
-            activeConfig.frequency = val;
             int state = RADIOLIB_ERR_UNKNOWN;
             if (xSemaphoreTake(radioMutex, portMAX_DELAY) == pdTRUE) {
                 state = radio.setFrequency(val);
                 xSemaphoreGive(radioMutex);
             }
             if (state == RADIOLIB_ERR_NONE) {
+                activeConfig.frequency = val; // Seulement si la radio l'a acceptée (sinon AT+SAVE la garderait)
                 responseStream.println("OK");
             } else {
                 responseStream.printf("ERROR: %d\n", state);
@@ -111,23 +111,24 @@ void handleConfigCommand(const char* cmd_in, Stream& responseStream) {
         responseStream.println("OK");
     }
 
-    // AT+SF=<6-12> ou AT+SF?
+    // AT+SF=<7-12> ou AT+SF?
     else if (strncmp(cmd, "AT+SF=", 6) == 0) {
         int val = atoi(cmd + 6);
-        if (val >= 6 && val <= 12) {
-            activeConfig.spreadingFactor = val;
+        // SF6 impose l'en-tête implicite (taille fixe), incompatible avec la station sol
+        if (val >= 7 && val <= 12) {
             int state = RADIOLIB_ERR_UNKNOWN;
             if (xSemaphoreTake(radioMutex, portMAX_DELAY) == pdTRUE) {
                 state = radio.setSpreadingFactor(val);
                 xSemaphoreGive(radioMutex);
             }
             if (state == RADIOLIB_ERR_NONE) {
+                activeConfig.spreadingFactor = val; // Seulement si la radio l'a acceptée (sinon AT+SAVE la garderait)
                 responseStream.println("OK");
             } else {
                 responseStream.printf("ERROR: %d\n", state);
             }
         } else {
-            responseStream.println("ERROR: SF must be between 6 and 12");
+            responseStream.println("ERROR: SF must be between 7 and 12");
         }
     } else if (strcmp(cmd, "AT+SF?") == 0) {
         responseStream.printf("+SF: %d\n", activeConfig.spreadingFactor);
@@ -138,13 +139,13 @@ void handleConfigCommand(const char* cmd_in, Stream& responseStream) {
     else if (strncmp(cmd, "AT+BW=", 6) == 0) {
         float val = atof(cmd + 6);
         if (val > 0.0f) {
-            activeConfig.bandwidth = val;
             int state = RADIOLIB_ERR_UNKNOWN;
             if (xSemaphoreTake(radioMutex, portMAX_DELAY) == pdTRUE) {
                 state = radio.setBandwidth(val);
                 xSemaphoreGive(radioMutex);
             }
             if (state == RADIOLIB_ERR_NONE) {
+                activeConfig.bandwidth = val; // Seulement si la radio l'a acceptée (sinon AT+SAVE la garderait)
                 responseStream.println("OK");
             } else {
                 responseStream.printf("ERROR: %d\n", state);
@@ -153,7 +154,7 @@ void handleConfigCommand(const char* cmd_in, Stream& responseStream) {
             responseStream.println("ERROR: Bandwidth must be greater than 0");
         }
     } else if (strcmp(cmd, "AT+BW?") == 0) {
-        responseStream.printf("+BW: %.1f\n", activeConfig.bandwidth);
+        responseStream.printf("+BW: %.2f\n", activeConfig.bandwidth);
         responseStream.println("OK");
     }
 
@@ -161,13 +162,13 @@ void handleConfigCommand(const char* cmd_in, Stream& responseStream) {
     else if (strncmp(cmd, "AT+POWER=", 9) == 0) {
         int val = atoi(cmd + 9);
         if (val >= 2 && val <= 20) {
-            activeConfig.power = val;
             int state = RADIOLIB_ERR_UNKNOWN;
             if (xSemaphoreTake(radioMutex, portMAX_DELAY) == pdTRUE) {
                 state = radio.setOutputPower(val);
                 xSemaphoreGive(radioMutex);
             }
             if (state == RADIOLIB_ERR_NONE) {
+                activeConfig.power = val; // Seulement si la radio l'a acceptée (sinon AT+SAVE la garderait)
                 responseStream.println("OK");
             } else {
                 responseStream.printf("ERROR: %d\n", state);
@@ -186,26 +187,24 @@ void handleConfigCommand(const char* cmd_in, Stream& responseStream) {
         int mode = 0;
         int numArgs = sscanf(cmd + 7, "%d,%d", &enable, &mode);
         if (numArgs >= 1 && (enable == 0 || enable == 1)) {
-            if (numArgs == 2 && mode != 0 && mode != 1) {
-                responseStream.println("ERROR: CRC mode must be 0 (CCITT) or 1 (IBM)");
+            if (numArgs == 2 && mode != 0) {
+                responseStream.println("ERROR: CRC mode must be 0 (CCITT), IBM is not available in LoRa");
             } else {
-                activeConfig.crcEnable = (enable == 1);
-                if (numArgs == 2) {
-                    activeConfig.crcMode = (mode == 1);
-                }
                 int state = RADIOLIB_ERR_UNKNOWN;
                 if (xSemaphoreTake(radioMutex, portMAX_DELAY) == pdTRUE) {
-                    state = radio.setCRC(activeConfig.crcEnable, activeConfig.crcMode);
+                    state = radio.setCRC(enable == 1);
                     xSemaphoreGive(radioMutex);
                 }
                 if (state == RADIOLIB_ERR_NONE) {
+                    activeConfig.crcEnable = (enable == 1);
+                    activeConfig.crcMode = 0;
                     responseStream.println("OK");
                 } else {
                     responseStream.printf("ERROR: %d\n", state);
                 }
             }
         } else {
-            responseStream.println("ERROR: CRC must be 0 (Disabled) or 1 (Enabled): AT+CRC=<0|1>[,0|1]");
+            responseStream.println("ERROR: CRC must be 0 (Disabled) or 1 (Enabled): AT+CRC=<0|1>");
         }
     } else if (strcmp(cmd, "AT+CRC?") == 0) {
         responseStream.printf("+CRC: %d,%d\n", activeConfig.crcEnable ? 1 : 0, activeConfig.crcMode ? 1 : 0);
@@ -324,7 +323,7 @@ void handleConfigCommand(const char* cmd_in, Stream& responseStream) {
         responseStream.printf("Allowed Range      : [%.1f - %.1f] MHz\n", FREQ_MIN, FREQ_MAX);
         responseStream.printf("Frequency (Active) : %.3f MHz\n", activeConfig.frequency);
         responseStream.printf("Spreading Factor   : %d\n", activeConfig.spreadingFactor);
-        responseStream.printf("Bandwidth          : %.1f kHz\n", activeConfig.bandwidth);
+        responseStream.printf("Bandwidth          : %.2f kHz\n", activeConfig.bandwidth);
         responseStream.printf("Tx Power           : %d dBm\n", activeConfig.power);
         if (activeConfig.crcEnable) {
             responseStream.printf("Hardware CRC       : ON (%s)\n", activeConfig.crcMode ? "IBM" : "CCITT");
@@ -371,7 +370,7 @@ void handleConfigCommand(const char* cmd_in, Stream& responseStream) {
         responseStream.println("AT+INTERVAL?     : Get transmit interval");
         responseStream.println("AT+FREQ=<mhz>    : Set active frequency (e.g., 869.525)");
         responseStream.println("AT+FREQ?         : Get active frequency");
-        responseStream.println("AT+SF=<6-12>     : Set active Spreading Factor");
+        responseStream.println("AT+SF=<7-12>     : Set active Spreading Factor");
         responseStream.println("AT+SF?           : Get active Spreading Factor");
         responseStream.println("AT+BW=<khz>      : Set active Bandwidth");
         responseStream.println("AT+BW?           : Get active Bandwidth");

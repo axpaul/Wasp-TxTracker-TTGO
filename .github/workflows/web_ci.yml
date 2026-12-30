@@ -2,17 +2,24 @@ name: Web UI CI
 
 on:
   push:
-    branches: [ "main", "test/*", "feature/*" ]
+    branches: [ "main" ]
     paths:
       - "docs/**"
       - "scripts/verify_web.py"
+      - "test/web/**"
       - ".github/workflows/web_ci.yml"
   pull_request:
     branches: [ "main" ]
     paths:
       - "docs/**"
       - "scripts/verify_web.py"
+      - "test/web/**"
       - ".github/workflows/web_ci.yml"
+
+# A newer commit on the same pull request replaces the run in progress.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -32,3 +39,6 @@ jobs:
 
       - name: Verify web console (syntax, imports, i18n, UI guidelines, HTTP)
         run: python scripts/verify_web.py
+
+      - name: Test the frame decoder
+        run: node --test test/web/*.test.mjs

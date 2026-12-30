@@ -154,22 +154,22 @@ Deux méthodes s'offrent à vous pour programmer votre carte TTGO T-Beam : utili
 
 ### Méthode 1 : Utilisation des Binaires Précompilés (Recommandé)
 
-Si vous ne souhaitez pas compiler le projet, des fichiers `.bin` déjà compilés pour chaque variante matérielle sont disponibles dans le dossier **[binaries/](./binaries)**.
+Ouvrez la **[console web Wasp-TX](https://axpaul.github.io/Wasp-TxTracker-TTGO/)** dans Chrome ou Edge, section **Web Flasher** : choisissez la version, la carte (v1.1 = AXP192, v1.2 = AXP2101) et la bande (868 ou 433 MHz), puis cliquez sur **Flasher la carte**.
 
-| Binaire à Flasher | Modèle de T-Beam | Fréquence LoRa | Puce PMU |
-| :--- | :--- | :--- | :--- |
-| **[Wasp-TX_v1.1_868MHz.bin](./binaries/Wasp-TX_v1.1_868MHz.bin)** | T-Beam v1.1 | **868 MHz** | AXP192 |
-| **[Wasp-TX_v1.2_868MHz.bin](./binaries/Wasp-TX_v1.2_868MHz.bin)** | T-Beam v1.2 | **868 MHz** | AXP2101 |
-| **[Wasp-TX_v1.1_433MHz.bin](./binaries/Wasp-TX_v1.1_433MHz.bin)** | T-Beam v1.1 | **433 MHz** | AXP192 |
-| **[Wasp-TX_v1.2_433MHz.bin](./binaries/Wasp-TX_v1.2_433MHz.bin)** | T-Beam v1.2 | **433 MHz** | AXP2101 |
+Le lien **Télécharger ce .bin** donne le fichier seul, pour l'outil **Esptool** en ligne de commande :
+```bash
+esptool.py --chip esp32 --port COM_PORT write_flash 0x10000 fichier_firmware.bin
+```
 
-**Procédure de flash rapide :**
-1. Connectez votre T-Beam en USB à votre ordinateur.
-2. Ouvrez l'outil de flash en ligne **[ESP Web Flasher](https://esp.github.io/esptool-js/)** ou utilisez l'outil local **Esptool** en ligne de commande :
-   ```bash
-   esptool.py --chip esp32 --port COM_PORT write_flash 0x10000 binaries/Wasp-TX_v1.X_XXXMHz.bin
-   ```
-   *(Remplacez `COM_PORT` par le port de votre carte et spécifiez le bon fichier `.bin`)*.
+#### Publier une version
+
+1. Mettez à jour `FW_VERSION` dans `include/header.h` et fusionnez sur `main`.
+2. Poussez le tag correspondant : `git tag vX.Y.Z && git push origin vX.Y.Z`.
+
+La CI compile toutes les variantes, publie les binaires dans les [Releases](https://github.com/axpaul/Wasp-TxTracker-TTGO/releases) et ajoute la version à la liste du flasheur web. Un tag différent de `FW_VERSION` est refusé. Aucun binaire n'est commité : la dernière compilation de `main` apparaît aussi dans la liste, marquée « développement ».
+
+> [!NOTE]
+> Réglage à faire une seule fois : **Settings > Pages > Source = GitHub Actions**. Les versions antérieures aux Releases sont décrites dans `firmware.json` et relues depuis l'historique git.
 
 ---
 

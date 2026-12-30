@@ -108,7 +108,6 @@
           <div class="form-group">
             <label for="select-sf" data-i18n="radio_sf">SPREADING FACTOR (SF) :</label>
             <select id="select-sf" disabled>
-              <option value="6">SF6</option>
               <option value="7">SF7</option>
               <option value="8" selected>SF8</option>
               <option value="9">SF9</option>
@@ -259,7 +258,7 @@
     </section>
 
     <!-- 6. WEB FLASHER WASP-TX -->
-    <section class="card config-panel col-span-12">
+    <section class="card config-panel flasher-panel col-span-12">
       <h2 class="card-title" data-i18n="flasher_title">⚡ Web Flasher Wasp-TX</h2>
       <div class="card-content">
         <div class="maintenance-bar">
@@ -267,10 +266,16 @@
             <p class="description" data-i18n="flasher_desc">Flashez directement le firmware sur la carte ESP32 depuis le navigateur.</p>
           </div>
           <div class="form-group">
+            <label for="flash-version-select" data-i18n="flash_version">Version du firmware :</label>
+            <select id="flash-version-select">
+              <option value="">Chargement…</option>
+            </select>
+          </div>
+          <div class="form-group">
             <label for="board-select" data-i18n="flasher_board">Sélection de la carte :</label>
             <select id="board-select">
-              <option value="manifest_v1_1.json" selected>T-Beam V1.1 (AXP192)</option>
-              <option value="manifest_v1_2.json">T-Beam V1.2 (AXP2101)</option>
+              <option value="tbeam-v1.1" selected>T-Beam V1.1 (AXP192)</option>
+              <option value="tbeam-v1.2">T-Beam V1.2 (AXP2101)</option>
             </select>
           </div>
           <div class="form-group">
@@ -281,7 +286,8 @@
             </select>
           </div>
           <div class="maintenance-action">
-            <button type="button" id="btn-flash" class="btn btn-primary btn-full" data-i18n="flasher_btn">Flasher la carte</button>
+            <button type="button" id="btn-flash" class="btn btn-primary btn-full" disabled>Flasher la carte</button>
+            <a id="link-flash-download" class="description hidden" href="firmware/index.json" download data-i18n="flash_download">Télécharger ce .bin</a>
           </div>
         </div>
 
