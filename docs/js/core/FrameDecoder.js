@@ -298,18 +298,7 @@ export class FrameStreamParser extends EventTarget {
 
     if (this.rxBuffer.length < totalFrameSize) return 'wait';
 
-    const frameBytes = this.rxBuffer.slice(0, totalFrameSize);
-    this.rxBuffer = this.rxBuffer.slice(totalFrameSize);
-
-    try {
-      const decoded = decodeNectarFrame(frameBytes, {
-        mode: this.mode,
-        throwOnCrcError: this.throwOnCrcError
-      });
-      this.dispatchEvent(new CustomEvent('frame', { detail: decoded }));
-    } catch (err) {
-      this.dispatchEvent(new CustomEvent('crc-error', { detail: { message: err.message } }));
-    }
+    this.emitFrame(totalFrameSize, { mode: this.mode });
 
     return 'consumed';
   }
@@ -368,27 +357,35 @@ export class FrameStreamParser extends EventTarget {
       }
     }
 
-    const frameBytes = this.rxBuffer.slice(0, frameLength);
-    this.rxBuffer = this.rxBuffer.slice(frameLength);
+    this.emitFrame(frameLength, { mode: 'auto', isStationFrame, hasRssi, hasSnr, hasTimestamp });
     if (this.rxBuffer.length > 0 && this.rxBuffer[0] === 0x0A) {
       this.rxBuffer.shift();
     }
 
-    try {
-      const decoded = decodeNectarFrame(frameBytes, {
-        mode: 'auto',
-        isStationFrame,
-        hasRssi,
-        hasSnr,
-        hasTimestamp,
-        throwOnCrcError: this.throwOnCrcError
-      });
-      this.dispatchEvent(new CustomEvent('frame', { detail: decoded }));
-    } catch (err) {
-      this.dispatchEvent(new CustomEvent('crc-error', { detail: { message: err.message } }));
-    }
-
     return 'consumed';
+  }
+
+  /**
+   * Decodes the candidate frame at the head of the buffer, reports it and consumes it.
+   * When the CRC is wrong the announced length cannot be trusted either (a stray 0xEB looks like a
+   * header), so only the bytes up to the next 0xEB are dropped: a valid frame may start there.
+   * @private
+   * @param {number} length
+   * @param {Object} options Options for decodeNectarFrame.
+   */
+  emitFrame(length, options) {
+    const frameBytes = this.rxBuffer.slice(0, length);
+    const decoded = decodeNectarFrame(frameBytes, { ...options, throwOnCrcError: false });
+    const nextMagic = decoded.crc.valid ? -1 : frameBytes.indexOf(0xEB, 1);
+    this.rxBuffer = this.rxBuffer.slice(nextMagic === -1 ? length : nextMagic);
+
+    if (decoded.crc.valid || !this.throwOnCrcError) {
+      this.dispatchEvent(new CustomEvent('frame', { detail: decoded }));
+      return;
+    }
+    const hex = (crc) => `0x${crc.toString(16).toUpperCase().padStart(4, '0')}`;
+    const message = `CRC check failed. Received: ${hex(decoded.crc.received)}, Calculated: ${hex(decoded.crc.calculated)}`;
+    this.dispatchEvent(new CustomEvent('crc-error', { detail: { message } }));
   }
 
   /**
@@ -406,6 +403,14 @@ export class FrameStreamParser extends EventTarget {
       splitIndex = lfIndex !== -1 ? lfIndex : crIndex;
     }
 
+    // Text never contains 0xEB: a frame starting before the end of line must not be swallowed.
+    const magicIndex = this.rxBuffer.indexOf(0xEB);
+    if (magicIndex !== -1 && (splitIndex === -1 || magicIndex < splitIndex)) {
+      this.emitLine(this.rxBuffer.slice(0, magicIndex));
+      this.rxBuffer = this.rxBuffer.slice(magicIndex);
+      return true;
+    }
+
     if (splitIndex === -1) {
       if (this.rxBuffer.length > 1024) {
         this.rxBuffer = [];
@@ -420,11 +425,19 @@ export class FrameStreamParser extends EventTarget {
     }
     this.rxBuffer = this.rxBuffer.slice(skipBytes);
 
-    const lineText = this.textDecoder.decode(new Uint8Array(lineBytes)).trim();
+    this.emitLine(lineBytes);
+
+    return true;
+  }
+
+  /**
+   * @private
+   * @param {number[]} bytes
+   */
+  emitLine(bytes) {
+    const lineText = this.textDecoder.decode(new Uint8Array(bytes)).trim();
     if (lineText.length > 0) {
       this.dispatchEvent(new CustomEvent('line', { detail: lineText }));
     }
-
-    return true;
   }
 }

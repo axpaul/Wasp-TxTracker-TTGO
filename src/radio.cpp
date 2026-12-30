@@ -48,6 +48,12 @@ void loadLoRaConfig() {
     activeConfig.enableDebugLogs = prefs.getUChar("dbg_log", 0); // 0 par défaut (désactivé)
     
     prefs.end();
+
+    // Anciennes sauvegardes : SF6 et CRC IBM ne sont pas utilisables avec la station sol
+    if (activeConfig.spreadingFactor < 7 || activeConfig.spreadingFactor > 12) {
+        activeConfig.spreadingFactor = DEFAULT_SF;
+    }
+    activeConfig.crcMode = 0;
     
     Serial.println("[NVS] Configuration loaded successfully.");
 }
@@ -104,10 +110,26 @@ void initRadio() {
     
     if (xSemaphoreTake(radioMutex, portMAX_DELAY) == pdTRUE) {
         state = radio.begin(activeConfig.frequency);
+        if (state != RADIOLIB_ERR_NONE) {
+            // Fréquence sauvegardée invalide : ne pas rester muet en vol pour autant
+            activeConfig.frequency = DEFAULT_FREQUENCY;
+            state = radio.begin(activeConfig.frequency);
+        }
         if (state == RADIOLIB_ERR_NONE) {
-            radio.setOutputPower(activeConfig.power);
-            radio.setBandwidth(activeConfig.bandwidth);
-            radio.setSpreadingFactor(activeConfig.spreadingFactor);
+            // Un réglage sauvegardé que la radio refuse est remplacé par sa valeur par défaut,
+            // pour que la configuration affichée soit toujours celle réellement utilisée.
+            if (radio.setOutputPower(activeConfig.power) != RADIOLIB_ERR_NONE) {
+                activeConfig.power = DEFAULT_POWER;
+                radio.setOutputPower(activeConfig.power);
+            }
+            if (radio.setBandwidth(activeConfig.bandwidth) != RADIOLIB_ERR_NONE) {
+                activeConfig.bandwidth = DEFAULT_BW;
+                radio.setBandwidth(activeConfig.bandwidth);
+            }
+            if (radio.setSpreadingFactor(activeConfig.spreadingFactor) != RADIOLIB_ERR_NONE) {
+                activeConfig.spreadingFactor = DEFAULT_SF;
+                radio.setSpreadingFactor(activeConfig.spreadingFactor);
+            }
             radio.setSyncWord(DEFAULT_SYNC_WORD);
             radio.setCurrentLimit(120); // 120 mA limit
             
@@ -124,7 +146,7 @@ void initRadio() {
                 radio.setCRC(false);
             }
             
-            Serial.printf("[RADIO] SX1276 Initialized! Freq: %.3f MHz, SF: %d, BW: %.1f kHz, Power: %d dBm, CRC: %s (%s)\n",
+            Serial.printf("[RADIO] SX1276 Initialized! Freq: %.3f MHz, SF: %d, BW: %.2f kHz, Power: %d dBm, CRC: %s (%s)\n",
                           activeConfig.frequency, 
                           activeConfig.spreadingFactor, 
                           activeConfig.bandwidth, 
@@ -168,15 +190,18 @@ void loraTask(void *pvParameters) {
             }
 
             // Lancer la transmission non-bloquante (asynchrone)
+            uint32_t txTimeoutMs = 2000;
             if (xSemaphoreTake(radioMutex, portMAX_DELAY) == pdTRUE) {
+                if (loraTxSemaphore != NULL) xSemaphoreTake(loraTxSemaphore, 0); // Oublier une fin d'émission arrivée après un timeout
+                // Durée réelle de la trame (plusieurs secondes en SF élevé / bande étroite) + 1 s de marge
+                txTimeoutMs = radio.getTimeOnAir(sizeof(wasp_payload_t)) / 1000 + 1000;
                 state = radio.startTransmit((uint8_t*)&data, sizeof(wasp_payload_t));
                 xSemaphoreGive(radioMutex);
             }
             
             if (state == RADIOLIB_ERR_NONE) {
                 // Attendre la fin de la transmission via le sémaphore d'interruption
-                // Timeout de sécurité réglé à 2 secondes (2000 ms)
-                if (xSemaphoreTake(loraTxSemaphore, pdMS_TO_TICKS(2000)) == pdTRUE) {
+                if (xSemaphoreTake(loraTxSemaphore, pdMS_TO_TICKS(txTimeoutMs)) == pdTRUE) {
                     if (xSemaphoreTake(radioMutex, portMAX_DELAY) == pdTRUE) {
                         state = radio.finishTransmit();
                         xSemaphoreGive(radioMutex);

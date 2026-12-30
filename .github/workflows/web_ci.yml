@@ -6,12 +6,14 @@ on:
     paths:
       - "docs/**"
       - "scripts/verify_web.py"
+      - "test/web/**"
       - ".github/workflows/web_ci.yml"
   pull_request:
     branches: [ "main" ]
     paths:
       - "docs/**"
       - "scripts/verify_web.py"
+      - "test/web/**"
       - ".github/workflows/web_ci.yml"
 
 permissions:
@@ -32,3 +34,6 @@ jobs:
 
       - name: Verify web console (syntax, imports, i18n, UI guidelines, HTTP)
         run: python scripts/verify_web.py
+
+      - name: Test the frame decoder
+        run: node --test test/web/*.test.mjs

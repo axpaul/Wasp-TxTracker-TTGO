@@ -62,15 +62,15 @@ Pour éviter de devoir reconfigurer la carte après chaque redémarrage, les par
 *   **Rôle** : Interroge le Spreading Factor LoRa.
 *   **Format de réponse** : `+SF: <sf>` (ex: `+SF: 9`).
 
-#### `AT+SF=<6-12>`
-*   **Rôle** : Modifie le Spreading Factor LoRa.
+#### `AT+SF=<7-12>`
+*   **Rôle** : Modifie le Spreading Factor LoRa. Le SF6 est refusé : il impose un en-tête implicite, incompatible avec la station sol.
 
 #### `AT+BW?`
 *   **Rôle** : Interroge la bande passante active (en kHz).
-*   **Format de réponse** : `+BW: <bw>`.
+*   **Format de réponse** : `+BW: <bw>` avec deux décimales (ex: `+BW: 31.25`).
 
 #### `AT+BW=<khz>`
-*   **Rôle** : Modifie la bande passante active.
+*   **Rôle** : Modifie la bande passante active. Une valeur refusée par la radio renvoie une erreur et l'ancien réglage est conservé.
 
 #### `AT+POWER?`
 *   **Rôle** : Interroge la puissance de transmission active (en dBm).
