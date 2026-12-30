@@ -2,7 +2,7 @@ name: Web UI CI
 
 on:
   push:
-    branches: [ "main", "test/*", "feature/*" ]
+    branches: [ "main" ]
     paths:
       - "docs/**"
       - "scripts/verify_web.py"
@@ -15,6 +15,11 @@ on:
       - "scripts/verify_web.py"
       - "test/web/**"
       - ".github/workflows/web_ci.yml"
+
+# A newer commit on the same pull request replaces the run in progress.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read

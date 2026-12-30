@@ -1,14 +1,19 @@
 name: PlatformIO CI
 
-# Every push builds the firmware and keeps it as a workflow artifact.
+# Every pull request and push to main builds the firmware and keeps it as a workflow artifact.
 # Pushing a tag v<FW_VERSION> also publishes the binaries as a GitHub Release.
 # pages.yml then refreshes the version list of the web flasher.
 on:
   push:
-    branches: [ "main", "feature/*", "test/*" ]
+    branches: [ "main" ]
     tags: [ "v*" ]
   pull_request:
     branches: [ "main" ]
+
+# A newer commit on the same pull request replaces the run in progress.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
