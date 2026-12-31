@@ -119,7 +119,7 @@
   padding: 0 var(--space-3);
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-subtle);
-  background-color: var(--bg-elevated);
+  background-color: var(--bg-panel);
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 500;
@@ -237,7 +237,7 @@
   font-size: 12px;
   font-weight: 500;
   color: var(--text-secondary);
-  background-color: var(--bg-elevated);
+  background-color: var(--bg-panel);
   border: 1px solid var(--border-subtle);
   padding: 0 var(--space-2);
   border-radius: var(--radius-xs);
@@ -370,7 +370,8 @@ select:disabled {
   font-family: var(--font-mono);
   color: var(--text-secondary);
   padding: var(--space-2) var(--space-3);
-  background-color: var(--bg-elevated);
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   word-break: break-word;
 }
@@ -488,7 +489,7 @@ select:disabled {
   flex-direction: column;
   gap: var(--space-3);
   padding: var(--space-4);
-  background-color: var(--bg-elevated);
+  background-color: var(--bg-panel);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   min-width: 0;
@@ -592,7 +593,7 @@ select:disabled {
   align-items: flex-start;
   justify-content: center;
   gap: 4px;
-  background-color: var(--bg-elevated);
+  background-color: var(--bg-panel);
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-subtle);
@@ -659,7 +660,7 @@ select:disabled {
   display: grid;
   grid-template-columns: 36px minmax(0, 1fr);
   gap: var(--space-2);
-  background-color: var(--bg-elevated);
+  background-color: var(--bg-panel);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   padding: var(--space-3);
@@ -772,7 +773,7 @@ th {
   font-weight: 500;
   color: var(--text-secondary);
   font-size: 12px;
-  background-color: var(--bg-elevated);
+  background-color: var(--bg-panel);
 }
 
 tbody tr {
@@ -919,7 +920,7 @@ tbody tr:hover {
 }
 
 .at-helper-panel {
-  background-color: var(--bg-elevated);
+  background-color: var(--bg-panel);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   padding: var(--space-3);

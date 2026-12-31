@@ -11,13 +11,14 @@
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* Neutral Surfaces — NECTAR-MC Light */
-  --bg-deep: #f8f9fa;
+  --bg-deep: #ffffff;
   --bg-surface: #ffffff;
-  --bg-elevated: #f1f3f4;
+  --bg-panel: #ffffff; /* read-only boxes: telemetry, port, charts, table heads */
+  --bg-elevated: #f1f3f4; /* hover, disabled, tracks */
   --bg-input: #ffffff;
-  --bg-terminal: #f4f6f8;
+  --bg-terminal: #ffffff;
   --bg-header: #ffffff;
-  --bg-footer: #f8f9fa;
+  --bg-footer: #ffffff;
 
   /* Hairline Borders */
   --border-subtle: rgba(0, 0, 0, 0.08);
@@ -82,6 +83,7 @@
   /* Neutral Surfaces — NECTAR-MC Dark */
   --bg-deep: #0b0c0f;
   --bg-surface: #161920;
+  --bg-panel: #1e2028;
   --bg-elevated: #1e2028;
   --bg-input: #111319;
   --bg-terminal: #0f1116;
