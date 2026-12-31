@@ -1,59 +1,124 @@
 /* ==========================================================================
-   NectarMC / WASP Unified Design Tokens — Obsidian / Linear Minimalist Theme
+   Nectar RX Station — Design Tokens (NECTAR-MC Light Default + Dark Theme)
    ========================================================================== */
 
-:root {
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  /* Typography (matching NECTAR-MC) */
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Neutral Surfaces — NECTAR-MC Light */
+  --bg-deep: #f8f9fa;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f1f3f4;
+  --bg-input: #ffffff;
+  --bg-terminal: #f4f6f8;
+  --bg-header: #ffffff;
+  --bg-footer: #f8f9fa;
+
+  /* Hairline Borders */
+  --border-subtle: rgba(0, 0, 0, 0.08);
+  --border-strong: #dadce0;
+
+  /* Three Text Roles */
+  --text-main: #202124;
+  --text-secondary: #5f6368;
+  --text-muted: #686d73;
+
+  /* Single Brand Accent (NECTAR-MC Blue) */
+  --accent: #137fec;
+  --accent-hover: #0e6fd1;
+  --accent-soft: rgba(19, 127, 236, 0.1);
+  --accent-fg: #ffffff;
+  --link-color: #1967d2;
+
+  /* Semantic Statuses (toned for legibility) */
+  --color-success: #16803c;
+  --color-success-soft: rgba(22, 128, 60, 0.1);
+  --color-danger: #c82829;
+  --color-danger-soft: rgba(200, 40, 41, 0.1);
+  --color-warning: #a15c07;
+  --color-warning-soft: rgba(161, 92, 7, 0.1);
+
+  /* Chart Series */
+  --chart-primary: #137fec;
+  --chart-secondary: #5f6368;
+  --chart-grid: rgba(0, 0, 0, 0.07);
+
+  /* Radii (nested math: panel 8px, control 6px, tag 4px) */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+
+  /* Strict 4px Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Chrome Heights */
+  --topbar-height: 48px;
+  --statusbar-height: 28px;
+
+  /* Depth & Motion (single ease-out curve) */
+  --shadow-bar: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 140ms;
+  --duration-base: 200ms;
+
+  --scrollbar: #dadce0;
+}
+
+:root[data-theme='dark'] {
   color-scheme: dark;
 
-  /* Typography */
-  --font-sans: 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-
-  /* Surface & Background Palette (Neutral Obsidian / Graphite) */
-  --bg-deep: #09090b;
-  --bg-surface: #111113;
-  --bg-elevated: #18181b;
-  --bg-input: #0c0c0e;
-  --bg-header: rgba(9, 9, 11, 0.84);
-  --bg-footer: #09090b;
+  /* Neutral Surfaces — NECTAR-MC Dark */
+  --bg-deep: #0b0c0f;
+  --bg-surface: #161920;
+  --bg-elevated: #1e2028;
+  --bg-input: #111319;
+  --bg-terminal: #0f1116;
+  --bg-header: #161920;
+  --bg-footer: #0b0c0f;
 
   /* Hairline Borders */
   --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-strong: #2a2d38;
 
-  /* Text Hierarchy */
-  --text-main: #fafafa;
-  --text-secondary: #a1a1aa;
-  --text-muted: #71717a;
+  /* Three Text Roles */
+  --text-main: #e8eaed;
+  --text-secondary: #9aa0a6;
+  --text-muted: #7f8590;
 
-  /* Disciplined Accents & Statuses */
-  --color-primary: #fafafa;
-  --color-primary-fg: #09090b;
-  --color-primary-hover: #e4e4e7;
+  /* Single Brand Accent (NECTAR-MC Dark Action) */
+  --accent: #38bdf8;
+  --accent-hover: #67cdfa;
+  --accent-soft: rgba(56, 189, 248, 0.14);
+  --accent-fg: #0b0c0f;
+  --link-color: #60a5fa;
 
-  --color-cyan: #38bdf8;
-  --color-accent: #f59e0b;
-  --color-success: #34d399;
-  --color-danger: #f87171;
+  /* Semantic Statuses */
+  --color-success: #4cc38a;
+  --color-success-soft: rgba(76, 195, 138, 0.12);
+  --color-danger: #e5484d;
+  --color-danger-soft: rgba(229, 72, 77, 0.12);
+  --color-warning: #e0a447;
+  --color-warning-soft: rgba(224, 164, 71, 0.12);
 
-  /* Radii */
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 12px;
-  --radius-pill: 9999px;
+  /* Chart Series */
+  --chart-primary: #38bdf8;
+  --chart-secondary: #9aa0a6;
+  --chart-grid: rgba(255, 255, 255, 0.07);
 
-  /* Spacing Scale */
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-5: 1.25rem;
-  --space-6: 1.5rem;
-  --space-8: 2rem;
-
-  /* Flat Elevation & Explicit Transitions */
+  /* Depth via surfaces and hairlines only */
+  --shadow-bar: none;
   --shadow-card: none;
-  --shadow-header: none;
-  --transition-fast: 150ms ease;
-  --transition-base: 200ms ease;
+  --scrollbar: #3a3d4a;
 }

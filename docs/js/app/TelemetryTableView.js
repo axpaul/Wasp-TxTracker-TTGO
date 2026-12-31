@@ -89,7 +89,7 @@ export class TelemetryTableView {
 
     const tdIdx = this.createCell('cell-mono', String(record.index));
     const tdTs = this.createCell('cell-mono', record.ts);
-    const tdTracker = this.createCell('cell-cyan', record.tracker);
+    const tdTracker = this.createCell('code-id', record.tracker);
     const tdLat = this.createCell('cell-mono', record.lat);
     const tdLon = this.createCell('cell-mono', record.lon);
     const tdAlt = this.createCell('cell-mono', record.alt);
