@@ -10,14 +10,10 @@ import { EspFlasher } from '../core/EspFlasher.js';
 import { FirmwarePicker } from '../core/FirmwareCatalog.js';
 import { TerminalView } from '../core/TerminalView.js';
 import { MapView } from '../core/MapView.js';
-import { StorageManager } from '../core/StorageManager.js';
 
 import { translations } from './translations.js';
 import { WaspLiveView } from './WaspLiveView.js';
 import { TelemetryTableView } from './TelemetryTableView.js';
-
-// Same key as the station console: both sites share one origin, so the chosen theme follows the user.
-const THEME_KEY = 'nectar_theme';
 
 const AT_COMMANDS_HELP = [
   { cmd: 'AT', descKey: 'at_desc_at' },
@@ -43,7 +39,6 @@ const AT_COMMANDS_HELP = [
 class WaspTxApp {
   constructor() {
     this.i18n = new I18nManager({ translations, storageKey: 'wasp_lang' });
-    this.storage = new StorageManager();
     this.serial = new SerialPortManager();
     this.parser = new FrameStreamParser({ mode: 'auto', throwOnCrcError: false });
     this.flasher = new EspFlasher();
@@ -55,7 +50,6 @@ class WaspTxApp {
     this.firmwarePicker = null;
     this.currentPortName = '';
     this.crcErrorsCount = 0;
-    this.theme = 'light';
     this.dom = {};
   }
 
@@ -64,7 +58,6 @@ class WaspTxApp {
    */
   init() {
     this.cacheDom();
-    this.setTheme(this.storage.getString(THEME_KEY, 'light'), false);
     this.map.init();
 
     this.liveView = new WaspLiveView();
@@ -100,29 +93,18 @@ class WaspTxApp {
   }
 
   /**
-   * Applies and optionally persists the UI theme.
-   * @param {'light'|'dark'} theme
-   * @param {boolean} [persist=true]
-   */
-  setTheme(theme, persist = true) {
-    this.theme = theme === 'dark' ? 'dark' : 'light';
-    document.documentElement.dataset.theme = this.theme;
-    if (persist) {
-      this.storage.setString(THEME_KEY, this.theme);
-    }
-    this.updateThemeButton();
-  }
-
-  /**
+   * The button names the theme it switches to.
    * @private
    */
   updateThemeButton() {
     if (!this.dom.btnTheme) return;
-    const isDark = this.theme === 'dark';
+    const { isDark } = window.NectarTheme;
     this.dom.btnTheme.textContent = isDark
       ? this.i18n.t('theme_switch_light')
       : this.i18n.t('theme_switch_dark');
-    this.dom.btnTheme.setAttribute('aria-pressed', String(isDark));
+    this.dom.btnTheme.setAttribute('aria-label', isDark
+      ? this.i18n.t('aria_theme_light')
+      : this.i18n.t('aria_theme_dark'));
   }
 
   /**
@@ -213,7 +195,8 @@ class WaspTxApp {
    * @private
    */
   bindDomEvents() {
-    this.dom.btnTheme?.addEventListener('click', () => this.setTheme(this.theme === 'dark' ? 'light' : 'dark'));
+    window.addEventListener('nectar:theme', () => this.updateThemeButton());
+    this.dom.btnTheme?.addEventListener('click', () => window.NectarTheme.toggle());
     this.dom.btnConnect?.addEventListener('click', () => this.handleConnect());
     this.dom.btnDisconnect?.addEventListener('click', () => this.serial.disconnect());
 

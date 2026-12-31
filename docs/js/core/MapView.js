@@ -63,7 +63,7 @@ export class MapView {
 
     window.L.control.layers(
       {
-        'Sombre (OSM)': darkOsm,
+        OpenStreetMap: darkOsm,
         Satellite: satellite
       },
       null,

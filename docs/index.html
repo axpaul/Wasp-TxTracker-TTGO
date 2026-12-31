@@ -10,6 +10,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
+  <!-- Before the stylesheets: sets the theme ahead of the first paint -->
+  <script src="js/core/theme.js"></script>
+
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
@@ -42,7 +45,7 @@
     </div>
 
     <div class="header-right">
-      <button type="button" id="btn-theme" class="btn-topbar" aria-pressed="false" data-i18n="theme_switch_dark">Sombre</button>
+      <button type="button" id="btn-theme" class="btn-topbar" data-i18n="theme_switch_dark">Sombre</button>
       <div class="segmented-control" role="group" data-i18n-aria-label="aria_lang_selector" aria-label="Sélecteur de langue">
         <button type="button" id="btn-lang-fr" class="segmented-btn active" aria-pressed="true">FR</button>
         <button type="button" id="btn-lang-en" class="segmented-btn" aria-pressed="false">EN</button>
@@ -296,13 +299,13 @@
 
         <button type="button" id="btn-flash" class="btn btn-primary btn-full" disabled>Flasher la carte</button>
 
-        <div id="flash-progress-container" class="progress-container hidden" aria-live="polite">
+        <div id="flash-progress-container" class="progress-container hidden">
           <div class="progress-bar-wrapper">
             <div id="flash-progress-bar" class="progress-bar"></div>
           </div>
           <div class="progress-text">
             <span data-i18n="flash_status_label">Statut</span> :
-            <strong id="lbl-flash-status" data-i18n="flash_status_waiting">En attente…</strong>
+            <strong id="lbl-flash-status" aria-live="polite" data-i18n="flash_status_waiting">En attente…</strong>
             (<span id="lbl-flash-percent">0%</span>)
           </div>
         </div>

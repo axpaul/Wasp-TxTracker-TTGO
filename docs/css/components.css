@@ -909,6 +909,15 @@ tbody tr:hover {
   outline: none;
 }
 
+/* The borderless input shows its focus on the whole row */
+.terminal-input-row:focus-within {
+  border-top-color: var(--accent);
+}
+
+.terminal-input-row:focus-within .prompt {
+  color: var(--accent);
+}
+
 .at-helper-panel {
   background-color: var(--bg-elevated);
   border: 1px solid var(--border-subtle);
