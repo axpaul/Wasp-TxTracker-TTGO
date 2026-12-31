@@ -1,32 +1,32 @@
 /* ==========================================================================
-   Page Layout, Sticky Header, 12-Column Responsive Grid
+   Page Layout — NECTAR-MC Topbar, 12-Column Grid, Fixed Statusbar
    ========================================================================== */
 
 .app-header {
   position: sticky;
   top: 0;
   z-index: 100;
+  height: var(--topbar-height);
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: var(--space-4);
-  padding: 0.9rem 2rem;
+  padding: 0 var(--space-6);
   border-bottom: 1px solid var(--border-subtle);
   background-color: var(--bg-header);
-  backdrop-filter: blur(12px);
-  box-shadow: var(--shadow-header);
+  box-shadow: var(--shadow-bar);
 }
 
 /* 12-Column Workspace Grid */
 .workspace-grid {
   flex: 1;
   width: 100%;
-  max-width: 1480px;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: var(--space-6) var(--space-8);
+  padding: var(--space-6);
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: var(--space-5);
+  gap: var(--space-4);
   align-content: start;
 }
 
@@ -58,26 +58,39 @@
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: var(--space-5);
+  gap: var(--space-4);
   align-items: stretch;
 }
 
-.section-eyebrow {
-  grid-column: 1 / -1;
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 1.4px;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  padding-top: var(--space-2);
-  border-bottom: 1px solid var(--border-subtle);
-  padding-bottom: 0.35rem;
+/* Persistent Bottom Statusbar (NECTAR-MC signature) */
+.statusbar {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 90;
+  height: var(--statusbar-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: 0 var(--space-6);
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.statusbar__item {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* --- Tablet Breakpoint --- */
-@media (max-width: 1180px) {
+@media (max-width: 1120px) {
   .workspace-grid {
-    padding: var(--space-5);
+    padding: var(--space-4);
   }
 
   .col-span-4 {
@@ -85,33 +98,24 @@
   }
 
   .col-span-5,
-  .col-span-7,
-  .col-span-6 {
+  .col-span-6,
+  .col-span-7 {
     grid-column: 1 / -1;
   }
 
-  .maintenance-bar {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .maintenance-intro {
-    grid-column: 1 / -1;
-  }
-
-  .maintenance-action {
-    grid-column: 1 / -1;
+  .tc-layout {
+    grid-template-columns: 1fr;
   }
 }
 
 /* --- Mobile / Small Tablet Breakpoint --- */
 @media (max-width: 820px) {
   .app-header {
-    padding: var(--space-3) var(--space-4);
+    padding: 0 var(--space-4);
   }
 
-  .workspace-grid {
-    padding: var(--space-4);
-    gap: var(--space-4);
+  .statusbar {
+    padding: 0 var(--space-4);
   }
 
   .col-span-4,
@@ -121,10 +125,6 @@
   .col-span-8,
   .col-span-12 {
     grid-column: 1 / -1;
-  }
-
-  .card {
-    padding: var(--space-4);
   }
 
   input:not([type='checkbox']):not([type='radio']),
@@ -145,11 +145,11 @@
   }
 
   .terminal-log-section {
-    height: 250px;
+    height: 260px;
   }
 
   .at-helper-panel {
-    height: 210px;
+    height: 220px;
   }
 }
 
@@ -157,46 +157,36 @@
 @media (max-width: 600px) {
   .app-header {
     position: static;
+    height: auto;
     flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: var(--space-3);
-    padding: var(--space-4);
-  }
-
-  .logo-container {
-    flex-direction: column;
+    align-items: flex-start;
     gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
   }
 
   .header-right {
     width: 100%;
-    justify-content: center;
+    justify-content: space-between;
     flex-wrap: wrap;
-    gap: var(--space-3);
   }
 
   .form-grid,
-  .button-group-grid,
-  .maintenance-bar {
-    grid-template-columns: 1fr;
-  }
-
+  .form-grid-3,
   .button-group-row,
-  .preset-buttons {
-    flex-direction: column;
+  .button-group-grid {
+    grid-template-columns: 1fr;
   }
 
   .stat-grid-3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .stat-val {
-    font-size: 1.1rem;
-  }
-
   .map-canvas {
     min-height: 260px;
     height: 260px;
+  }
+
+  .statusbar__meta {
+    display: none;
   }
 }

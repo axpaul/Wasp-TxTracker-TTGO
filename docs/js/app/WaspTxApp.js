@@ -49,6 +49,7 @@ class WaspTxApp {
     this.terminal = null;
     this.firmwarePicker = null;
     this.currentPortName = '';
+    this.crcErrorsCount = 0;
     this.dom = {};
   }
 
@@ -92,10 +93,28 @@ class WaspTxApp {
   }
 
   /**
+   * The button names the theme it switches to.
+   * @private
+   */
+  updateThemeButton() {
+    if (!this.dom.btnTheme) return;
+    const { isDark } = window.NectarTheme;
+    this.dom.btnTheme.textContent = isDark
+      ? this.i18n.t('theme_switch_light')
+      : this.i18n.t('theme_switch_dark');
+    this.dom.btnTheme.setAttribute('aria-label', isDark
+      ? this.i18n.t('aria_theme_light')
+      : this.i18n.t('aria_theme_dark'));
+  }
+
+  /**
    * @private
    */
   cacheDom() {
     this.dom = {
+      btnTheme: document.getElementById('btn-theme'),
+      statusBarLink: document.getElementById('statusbar-link'),
+      statusBarMeta: document.getElementById('statusbar-meta'),
       btnConnect: document.getElementById('btn-connect'),
       btnDisconnect: document.getElementById('btn-disconnect'),
       connBadge: document.getElementById('conn-badge'),
@@ -165,6 +184,7 @@ class WaspTxApp {
     });
 
     window.addEventListener('lang-changed', () => {
+      this.updateThemeButton();
       this.firmwarePicker.render();
       this.updateConnectionUI(this.serial.isConnected, this.currentPortName);
       this.terminal.renderHelperCommands(AT_COMMANDS_HELP, (k) => this.i18n.t(k));
@@ -175,6 +195,8 @@ class WaspTxApp {
    * @private
    */
   bindDomEvents() {
+    window.addEventListener('nectar:theme', () => this.updateThemeButton());
+    this.dom.btnTheme?.addEventListener('click', () => window.NectarTheme.toggle());
     this.dom.btnConnect?.addEventListener('click', () => this.handleConnect());
     this.dom.btnDisconnect?.addEventListener('click', () => this.serial.disconnect());
 
@@ -291,6 +313,8 @@ class WaspTxApp {
     this.tableView.clear();
     this.liveView.reset();
     this.map.clear();
+    this.crcErrorsCount = 0;
+    this.updateStatusBar();
   }
 
   /**
@@ -351,6 +375,7 @@ class WaspTxApp {
     let batVal = 'N/A';
 
     if (!crcOk) {
+      this.crcErrorsCount++;
       const recHex = `0x${decoded.crc.received.toString(16).toUpperCase().padStart(4, '0')}`;
       const calcHex = `0x${decoded.crc.calculated.toString(16).toUpperCase().padStart(4, '0')}`;
       this.terminal.log(`[ERREUR CRC] Trame ${trackerDashName} rejetée (${recHex} != ${calcHex})`, 'sys-err');
@@ -386,6 +411,22 @@ class WaspTxApp {
       crcOk,
       payload: payloadHex
     });
+    this.updateStatusBar();
+  }
+
+  /**
+   * Updates the NECTAR-MC style bottom status bar.
+   * @private
+   */
+  updateStatusBar() {
+    if (this.dom.statusBarLink) {
+      this.dom.statusBarLink.textContent = this.serial.isConnected
+        ? `${this.i18n.t('conn_connected')} · ${this.currentPortName}`
+        : this.i18n.t('conn_disconnected');
+    }
+    if (this.dom.statusBarMeta) {
+      this.dom.statusBarMeta.textContent = `RX ${this.tableView.frameIndex} · CRC KO ${this.crcErrorsCount}`;
+    }
   }
 
   /**
@@ -484,7 +525,7 @@ class WaspTxApp {
       this.dom.connBadge.textContent = connected
         ? this.i18n.t('conn_connected')
         : this.i18n.t('conn_disconnected');
-      this.dom.connBadge.className = connected ? 'badge connected' : 'badge disconnected';
+      this.dom.connBadge.className = connected ? 'status-pill status-pill--ok' : 'status-pill status-pill--off';
     }
     if (this.dom.lblPortName) {
       this.dom.lblPortName.textContent = connected
@@ -498,10 +539,11 @@ class WaspTxApp {
 
     const disabledState = !connected;
     document.querySelectorAll('.config-panel input, .config-panel select, .config-panel button').forEach((el) => {
-      if (!el.closest('.flasher-panel')) el.disabled = disabledState;
+      el.disabled = disabledState;
     });
 
     this.terminal.setEnabled(connected);
+    this.updateStatusBar();
   }
 }
 

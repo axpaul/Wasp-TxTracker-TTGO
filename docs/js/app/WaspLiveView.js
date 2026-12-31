@@ -11,6 +11,7 @@ export class WaspLiveView {
     this.statTemp = document.getElementById('stat-temp');
     this.statBat = document.getElementById('stat-bat');
     this.statFix = document.getElementById('stat-fix');
+    this.statMode = document.getElementById('stat-mode');
   }
 
   /**
@@ -25,16 +26,20 @@ export class WaspLiveView {
     if (this.statTemp) this.statTemp.textContent = data.temp.toFixed(1);
     if (this.statBat) this.statBat.textContent = data.vbat.toFixed(2);
 
+    if (this.statMode) {
+      this.statMode.textContent = data.mode === 1
+        ? (lang === 'en' ? 'Eco mode' : 'Mode éco')
+        : (lang === 'en' ? 'Flight mode' : 'Mode vol');
+      this.statMode.classList.remove('hidden');
+    }
+
     if (this.statFix) {
-      const modeText = data.mode === 1
-        ? (lang === 'en' ? 'Eco' : 'Éco')
-        : (lang === 'en' ? 'Flight' : 'Vol');
       this.statFix.classList.remove('stat-val--ok', 'stat-val--err');
       if (data.gpsFix) {
-        this.statFix.textContent = `${lang === 'en' ? 'Valid' : 'Valide'} (${modeText})`;
+        this.statFix.textContent = lang === 'en' ? 'Valid' : 'Valide';
         this.statFix.classList.add('stat-val--ok');
       } else {
-        this.statFix.textContent = `${lang === 'en' ? 'No Fix' : 'Aucun Fix'} (${modeText})`;
+        this.statFix.textContent = lang === 'en' ? 'None' : 'Aucun';
         this.statFix.classList.add('stat-val--err');
       }
     }
@@ -59,6 +64,7 @@ export class WaspLiveView {
     [this.statAlt, this.statSpd, this.statSat, this.statTemp, this.statBat].forEach((el) => {
       if (el) el.textContent = '--';
     });
+    this.statMode?.classList.add('hidden');
     if (this.statFix) {
       this.statFix.textContent = '--';
       this.statFix.classList.remove('stat-val--ok', 'stat-val--err');
