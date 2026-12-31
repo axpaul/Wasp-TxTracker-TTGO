@@ -21,7 +21,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  site:
     # Only pushes to main and version tags, never pull requests.
     if: >-
       github.event_name == 'workflow_dispatch' ||
@@ -30,9 +30,8 @@ jobs:
        (github.event.workflow_run.head_branch == 'main' ||
         startsWith(github.event.workflow_run.head_branch, 'v')))
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      artifact: ${{ steps.name.outputs.artifact }}
 
     steps:
       - name: Checkout main
@@ -72,11 +71,29 @@ jobs:
       - name: Verify web console
         run: python scripts/verify_web.py
 
+      # One name per attempt: re-running the workflow must not leave two artifacts with the same name.
+      - name: Name the site artifact
+        id: name
+        run: echo "artifact=github-pages-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+
       - name: Upload site
         uses: actions/upload-pages-artifact@v5
         with:
+          name: ${{ steps.name.outputs.artifact }}
           path: docs
 
+  # Separate job: the artifact may not be visible yet right after its upload,
+  # and a failed deployment can be re-run without rebuilding the site.
+  deploy:
+    needs: site
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: ${{ needs.site.outputs.artifact }}
